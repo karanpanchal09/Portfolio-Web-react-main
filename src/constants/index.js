@@ -24,7 +24,8 @@ import {
     crossasyst,
     CBIA,
     prepnest,
-    seedsearch
+    seedsearch,
+    spedlogo,
   } from "../assets";
   
   export const navLinks = [
@@ -125,6 +126,18 @@ import {
   ];
   
   const experiences = [
+    {
+      title: "Jr. Software Developer Intern",
+      company_name: "SpEd@school",
+      icon: spedlogo,
+      iconBg: "#383E56",
+      date: "July 2025 - Sep 2025",
+      points: [
+        "Developed web applications using Angular 19 and the Laravel framework.",
+        "Built secure and scalable APIs with ASP.NET.",
+        "Delivered accessible, high-performance solutions for the education sector.",
+      ],
+    },
     {
       title: "Application Developer Intern",
       company_name: "C-BIA Consulting Ltd",

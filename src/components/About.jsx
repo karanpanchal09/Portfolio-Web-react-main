@@ -57,7 +57,7 @@ const About = () => {
       </motion.p>
 
       <a
-        href="/resume/Karan_Panchal_Resume.pdf"
+        href="/resume/Karan_Panchal_CV.pdf"
         target="_blank"
         rel="noopener noreferrer"
         className="group relative flex items-center gap-2 pl-3 pr-3 py-2 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-300 ease-in-out hover:pl-4 hover:pr-6 w-[48px] hover:w-[140px] overflow-hidden"
