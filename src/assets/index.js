@@ -29,6 +29,7 @@ import IIT from "./company/IIT.png"
 import crossasyst from "./company/crossasyst.jpeg"
 import CBIA from "./company/c_bia_logo.jpeg"
 import spedlogo from "./company/sped-logo.svg"
+import performicslogo from "./company/performicslogo.svg"
 
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
@@ -76,4 +77,5 @@ export {
   prepnest,
   seedsearch,
   spedlogo,
+  performicslogo
 };
