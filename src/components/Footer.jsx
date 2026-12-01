@@ -1,5 +1,6 @@
 import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 import { avatar } from "../assets";
+import { trackSocialClick } from "../analytics/events";
 
 const Footer = () => {
   return (
@@ -10,6 +11,7 @@ const Footer = () => {
             href="https://www.linkedin.com/in/karanpanchal999"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSocialClick("linkedin")}
             className="w-16 h-16 flex items-center justify-center rounded-full border-2 border-gray-300 hover:shadow-[inset_0_0_50px_50px_#8000ff] transition-all duration-500"
           >
             <FaLinkedin className="text-white text-3xl" />
@@ -18,6 +20,7 @@ const Footer = () => {
             href="https://github.com/KaranP666"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSocialClick("github")}
             className="w-16 h-16 flex items-center justify-center rounded-full border-2 border-gray-300 hover:shadow-[inset_0_0_50px_50px_#8000ff] transition-all duration-500"
           >
             <FaGithub className="text-white text-3xl" />
@@ -26,6 +29,7 @@ const Footer = () => {
             href="mailto:karanhpanchal09@gmail.com"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSocialClick("email")}
             className="w-16 h-16 flex items-center justify-center rounded-full border-2 border-gray-300 hover:shadow-[inset_0_0_50px_50px_#8000ff] transition-all duration-500"
           >
             <FaEnvelope className="text-white text-3xl" />

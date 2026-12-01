@@ -6,6 +6,7 @@ import { styles } from "../styles";
 import { services } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 import { SectionWrapper } from "../hoc";
+import { trackResumeDownload } from "../analytics/events";
 
 const ServicesCard = ({ index, title, icon }) => {
   return (
@@ -60,6 +61,7 @@ const About = () => {
         href="/resume/Karan_Panchal_CV.pdf"
         target="_blank"
         rel="noopener noreferrer"
+        onClick={trackResumeDownload}
         className="group relative flex items-center gap-2 pl-3 pr-3 py-2 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-300 ease-in-out hover:pl-4 hover:pr-6 w-[48px] hover:w-[140px] overflow-hidden"
       >
         <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center shrink-0">

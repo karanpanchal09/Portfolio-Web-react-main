@@ -7,6 +7,7 @@ import { SectionWrapper } from '../hoc';
 import { projects } from '../constants';
 import { fadeIn,textVariant } from '../utils/motion';
 import { FiArrowUpRight } from 'react-icons/fi';
+import { trackProjectLiveDemo, trackProjectGithub } from '../analytics/events';
 
 const ProjectCard = ({index,name,description,tags,image,source_code_link,live_demo_link}) => {
   return (
@@ -21,7 +22,10 @@ const ProjectCard = ({index,name,description,tags,image,source_code_link,live_de
           <div className="relative w-full h-[230px]">
             <img src={image} alt={name} className="w-full h-full object-cover rounded-2xl"/>
             <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-              <div onClick={()=> window.open(source_code_link,"_blank")}
+              <div onClick={()=> {
+                window.open(source_code_link,"_blank");
+                trackProjectGithub({ name, id: index, tags, category: "projects" });
+              }}
               className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer">
                 <img src={github} alt={github} className="w-1/2 h-1/2 object-contain"/> 
 
@@ -43,7 +47,10 @@ const ProjectCard = ({index,name,description,tags,image,source_code_link,live_de
         </div>
         {live_demo_link && (
           <button
-            onClick={() => window.open(live_demo_link, "_blank")}
+            onClick={() => {
+              window.open(live_demo_link, "_blank");
+              trackProjectLiveDemo({ name, id: index, tags, category: "projects" });
+            }}
             className="mt-4 flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 text-white font-medium text-sm hover:scale-105 transition-transform duration-300"
           >
             Live Demo <FiArrowUpRight className="text-lg" />

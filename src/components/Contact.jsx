@@ -5,7 +5,11 @@ import {styles} from '../styles';
 import { EarthCanvas } from './canvas';
 import { SectionWrapper } from '../hoc';
 import { slideIn } from '../utils/motion';
-
+import {
+  trackContactFormError,
+  trackContactFormStart,
+  trackContactFormSubmit,
+} from '../analytics/events';
 
 
 const Contact = () => {
@@ -15,6 +19,15 @@ const Contact = () => {
     email:'',
     message: ''
   });
+
+const hasTrackedFormStart = useRef(false);
+
+const handleFormFocus = () => {
+  if (hasTrackedFormStart.current) return;
+
+  hasTrackedFormStart.current = true;
+  trackContactFormStart();
+};
   const [loading , setLoading] = useState(false);
   const handleChange = (e) =>{
     const { target } = e;
@@ -35,6 +48,7 @@ const Contact = () => {
                   },
                   'SxuRSvHGlSSU2ohdB')
                   .then(()=>{
+                    trackContactFormSubmit();
                     setLoading(false);
                     alert('Thank you. I will get back to you as soon as possible.');
                     setForm({
@@ -43,6 +57,7 @@ const Contact = () => {
                       message:'',
                     })
                   }, (error)=>{
+                    trackContactFormError('emailjs_send_failed');
                     setLoading(false)
                     console.log(error);
                     alert('Somthing went wrong.')
@@ -59,6 +74,7 @@ const Contact = () => {
         <form 
           ref={formRef}
           onSubmit={handleSubmit}
+          onFocus={handleFormFocus}
           className="mt-12 flex flex-col gap-8">
             <label className="flex flex-col ">
               <span className="text-white font-medium mb-4">Your Name</span>

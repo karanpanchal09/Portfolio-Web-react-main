@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { styles } from "../styles";
 import { navLinks } from '../constants';
 import { logo, menu, close } from '../assets';
+import { trackNavigationClick } from "../analytics/events";
 
 const Navbar = () => {
   const [active, setActive] = useState('');
@@ -34,7 +35,10 @@ const Navbar = () => {
             <li
               key={Link.id}
               className={`${active === Link.title ? "text-white" : "text-secondary"} hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(Link.title)}
+              onClick={() => {
+                setActive(Link.title);
+                trackNavigationClick(Link.title);
+              }}
             >
               <a href={`#${Link.id}`}>{Link.title}</a>
             </li>
@@ -64,6 +68,7 @@ const Navbar = () => {
                   onClick={() => {
                     setToggle(false);
                     setActive(Link.title);
+                    trackNavigationClick(Link.title);
                   }}
                 >
                   <a href={`#${Link.id}`}>{Link.title}</a>
